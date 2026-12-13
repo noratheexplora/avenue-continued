@@ -25,7 +25,6 @@ __pycache__/
 # local development clutter: agent sessions, notes and one-off tooling, never part of the repository
 .claude/
 .opencode/
-CLAUDE.md
 /bugs/
 /lints-baseline.tsv
 .pytest_cache/
