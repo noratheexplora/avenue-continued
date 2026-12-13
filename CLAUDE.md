@@ -3,9 +3,9 @@
 A native Rust + wgpu reimplementation of SimCity 4 Deluxe that runs on the player's own copy of the game and keeps
 saves compatible. This repository continues the GPL-3.0 project originally published at github.com/avenue-4/avenue.
 
-**Status (2026-12-13):** the original repository, website (avenue4.dev) and mod registry (mods.avenue4.dev) are
-offline, and it is unknown whether the author returns. This repo is the maintained copy. Primary goal: **a working
-Windows build**. Secondary: bug fixes, tests, and a framework for our own **plug-ins / mods / assets**.
+**Status (2026-12-13): unmaintained archive.** The original repository, website (avenue4.dev) and mod registry
+(mods.avenue4.dev) went offline. This repo preserves the code and is not developed further; the notes below are
+kept for anyone who forks it.
 
 - History up to `1277323` (v0.0.4) and the branches `feat/wasm-provider-api` (Mod API 1.3, old issue #13 / PR #18),
   `fix/ci-green-5`, `release/linux-appimage` are the original author's. The sibling repos (avenue-cli,

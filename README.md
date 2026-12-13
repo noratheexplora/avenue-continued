@@ -1,3 +1,19 @@
+> [!WARNING]
+> **Unmaintained archive — no further work is planned.** This is a preserved copy of Avenue, the GPL-3.0
+> reimplementation of SimCity 4 Deluxe first published at `github.com/avenue-4/avenue`. The original repository,
+> website (avenue4.dev) and mod registry (mods.avenue4.dev) went offline in December 2026. This copy is kept so the
+> code is not lost. It is read-only: no issues, pull requests, releases or support. You are free to fork it under
+> the GPL-3.0.
+>
+> **What differs from the original v0.0.4** (tag `v0.0.4`): the game no longer runs an `Exception Report Uploader.exe`
+> found in the Plugins folder (a security fix), and two files were added: [`CLAUDE.md`](CLAUDE.md) (build notes,
+> including that building needs **Python 3**, and a Windows test baseline) and [`SECURITY-AUDIT.md`](SECURITY-AUDIT.md)
+> (the code review done before preserving it). The original author's other branches are kept as they were.
+>
+> Everything below is the original README. Its links to avenue4.dev, the launcher's downloads and the mod registry no
+> longer work; build the engine from source with `cargo run --release` and your own copy of the game. The "Avenue 4"
+> name and logo belong to the original project and are not covered by the GPL.
+
 <p align="center">
   <img src="docs/brand/avenue4-480.png" alt="Avenue 4" width="480">
 </p>
