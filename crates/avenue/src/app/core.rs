@@ -260,19 +260,6 @@ impl Application {
             _ => true,
         }
     }
-    /// Runs the first of the user plugin, plugin and app directories that contains "Exception Report Uploader.exe". The path is converted (a no-op on the Mac, which uses UTF-8) and run with spawn-and-wait; the low byte of its result is returned.
-    /// With no uploader found: false. The Windows uploader is never in a Mac install, so this is false in practice.
-    pub fn launch_exception_report_uploader(&self) -> bool {
-        const EXE: &str = "Exception Report Uploader.exe";
-        for dir in [self.get_user_plugin_directory(), self.get_plugin_directory(), self.get_app_directory()] {
-            let path = format!("{dir}{EXE}");
-            if super::file_exists(&path) {
-                return spawn_wait(&path).trunc::<u8>() != 0;
-            }
-        }
-        false
-    }
-
     /// Message server 2's handler. Always true.
     pub fn do_message2(&self, msg: &MessageRef) -> bool {
         match_msg!(msg {
@@ -289,9 +276,10 @@ impl Application {
             msg::ObliterateEnd(_) => {
                 self.do_city_obliteration();
             }
-            msg::Msg0b627ad3(_) | msg::Msg49a780b2(_) => {
-                self.launch_exception_report_uploader();
-            }
+            // Security (2026-12-13): the original ran "Exception Report Uploader.exe" from the user plugin, plugin or app
+            // directory here. A plugin pack could ship a program under that name, so these messages now do nothing;
+            // EA's crash-report service no longer exists, so no behaviour is lost (SECURITY-AUDIT.md, item 1).
+            msg::Msg0b627ad3(_) | msg::Msg49a780b2(_) => {}
             msg::PreferencesChanged(_) => self.do_preferences_changed(false),
             msg::QuitRequested(_) => {
                 self.quit();
@@ -707,16 +695,6 @@ impl Application {
     /// The nation (Init creates one; tests without Init set it here).
     pub fn set_nation_for_tests(&self, nation: Option<Rc<crate::region::nation::NationImpl>>) {
         *self.nation.borrow_mut() = nation;
-    }
-}
-
-/// Runs the program at `path` and waits for it, returning its exit status when it exited, else -1.
-/// Unlike the original game, this uses `std::process::Command` instead of fork and exec. The argv strings are not quoted;
-/// argv[0] is the path.
-fn spawn_wait(path: &str) -> i32 {
-    match std::process::Command::new(path).status() {
-        Ok(st) => st.code().unwrap_or(-1),
-        Err(e) => e.raw_os_error().unwrap_or(-1),
     }
 }
 
